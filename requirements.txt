@@ -1,0 +1,6 @@
+# Versions used for the paper-result reproduction check (Python 3.11, CPU).
+torch==2.11.0
+numpy==1.24.4
+scipy==1.11.1
+scikit-learn==1.9.0
+threadpoolctl==3.6.0
