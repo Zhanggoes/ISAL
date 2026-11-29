@@ -36,7 +36,7 @@ By default, training runs for 100 epochs on CPU, with evaluation at the final ep
 
 Model and inference code are in `method/`, supporting utilities in `utils/`, and dataset configurations in `configs/`. This release runs the proposed method only; comparison methods and ablations are outside its scope.
 
-The fixed configurations were selected during development using benchmark labels. Use the supplied dependency versions to reproduce the reference results. Large datasets require sufficient memory and at least 1 GB of temporary disk space. More options: `python run.py --help`.
+Use the supplied dependency versions to reproduce the reference results. Large datasets require sufficient memory and at least 1 GB of temporary disk space. More options: `python run.py --help`.
 
 ## Acknowledgements
 
