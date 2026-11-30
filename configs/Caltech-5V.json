@@ -50,8 +50,6 @@
   "data_order_seed": 42,
   "amv_iterations": 100,
   "inference": {
-    "confidence_margin": 0.05,
-    "confidence_preserving": true,
     "gate_relation_blend": 1.0,
     "mass_ratio": 0.95,
     "neighbors": 1,
@@ -71,28 +69,11 @@
     "perturbation_seed": 20261012
   },
   "expected_main_metrics": {
-    "dataset": "Caltech-5V",
-    "relation": "amplitude",
     "stage": "D",
-    "acc": 0.9514285714285714,
-    "nmi": 0.9113837863352275,
-    "purity": 0.9514285714285714,
-    "ari": 0.897967442324401,
-    "view_weights": [
-      0.07382965832948685,
-      0.12396009266376495,
-      0.3413994610309601,
-      0.2162467986345291,
-      0.2445639669895172
-    ],
-    "view_alignment": [
-      0.4988168179988861,
-      0.6024566888809204,
-      0.8050754070281982,
-      0.7137488126754761,
-      0.7383601069450378
-    ],
-    "changed_predictions_vs_original": 7
+    "acc": 0.95,
+    "nmi": 0.9093799602207893,
+    "purity": 0.95,
+    "ari": 0.895401187758845
   },
   "reference_checkpoint_sha256": "fe6f6285f5e36c13d654f0861c4e016496d237eb75274e2cf2c48a85d98caa8b"
 }

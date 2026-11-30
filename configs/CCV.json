@@ -56,9 +56,7 @@
     "self_loop_weight": 1.0,
     "semantic_weight": 0.0,
     "propagation_steps": 3,
-    "residual_weight": 1.0,
-    "confidence_preserving": true,
-    "confidence_margin": 0.05
+    "residual_weight": 1.0
   },
   "inference_backend": "dense",
   "stability": {
@@ -69,11 +67,11 @@
   },
   "expected_main_metrics": {
     "stage": "D",
-    "acc": 0.346965893990846,
-    "nmi": 0.3126749863089023,
-    "purity": 0.37162261922338696,
-    "ari": 0.17082382151832834
+    "acc": 0.3385501254983021,
+    "nmi": 0.3094798195045105,
+    "purity": 0.36409272109847923,
+    "ari": 0.16208167578839808
   },
   "reference_checkpoint_sha256": "30307347b84518e78397e9ce8572e9d0eb42ce0b03bceec91a65cd6281ced097",
-  "inference_revision": "CCV dense relation replay 2026-11-25; same trained checkpoint."
+  "inference_revision": "2026-11-30: dense neighborhood propagation; final scores used directly; assignment retention removed."
 }

@@ -46,8 +46,6 @@
   "data_order_seed": 42,
   "amv_iterations": 100,
   "inference": {
-    "confidence_margin": 0.05,
-    "confidence_preserving": true,
     "gate_relation_blend": 0.8,
     "mass_ratio": 0.9,
     "neighbors": 3,
@@ -68,10 +66,10 @@
   },
   "expected_main_metrics": {
     "stage": "D",
-    "acc": 0.9936,
-    "nmi": 0.9799317993746343,
-    "purity": 0.9936,
-    "ari": 0.9841096172604672
+    "acc": 0.9928,
+    "nmi": 0.9781524026844935,
+    "purity": 0.9928,
+    "ari": 0.982157409033645
   },
   "reference_checkpoint_sha256": "d4caa6fa327edfe9277075111faabd04f265ac92a2aabbcb44a89792c57e7efb"
 }

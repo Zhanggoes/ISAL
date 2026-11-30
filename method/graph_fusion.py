@@ -61,10 +61,6 @@ def base_score(prepared, weights, semantic):
 def finish(base, propagated, params):
     residual = float(params['residual_weight'])
     score = engine._row_normalize((1.0-residual)*base+residual*propagated,1e-8)
-    if params['confidence_preserving']:
-        changed = score.argmax(1) != base.argmax(1)
-        accepted = (~changed)|(score.max(1) >= base.max(1)-params['confidence_margin'])
-        score = engine._row_normalize(np.where(accepted[:,None],score,base),1e-8)
     return score.astype(np.float32)
 
 def dense_prepare(output, weights, params):

@@ -48,8 +48,6 @@
   "data_order_seed": 42,
   "amv_iterations": 100,
   "inference": {
-    "confidence_margin": 0.0,
-    "confidence_preserving": false,
     "gate_relation_blend": 1.0,
     "mass_ratio": 0.9,
     "neighbors": 3,

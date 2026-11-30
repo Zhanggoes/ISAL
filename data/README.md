@@ -1,6 +1,6 @@
 # Data
 
-This local reproduction bundle contains the eight MATLAB feature files listed below. They are loaded from this directory by default.
+Download [ISAL_datasets.zip](https://github.com/Zhanggoes/ISAL/releases/download/data-v1/ISAL_datasets.zip) from the [data release](https://github.com/Zhanggoes/ISAL/releases/tag/data-v1) and extract it into the repository root. The archive supplies the eight MATLAB feature files listed below in `data/`. The source-code download alone does not include the datasets. The runner loads them from this directory by default; alternatively pass their existing directory with `--data-dir`.
 
 | Dataset | File | Samples | Classes | View dimensions |
 |---|---|---:|---:|---|
