@@ -1,0 +1,78 @@
+{
+  "dataset": "MSRC",
+  "data_file": "MSRC.mat",
+  "samples": 210,
+  "data_sha256": "2aa12469a2a467badd5e3cc8abbfaef9efb829473d6dcfce5c6193d1e39afedb",
+  "model": {
+    "m_list": [
+      24,
+      512,
+      256,
+      254
+    ],
+    "k": 7,
+    "a": 4,
+    "v": 4,
+    "layer": 3,
+    "lamb": 0.1,
+    "seed": 42,
+    "temperature": 1.0,
+    "reg": 1.0,
+    "info": false,
+    "use_component_gate": true,
+    "use_ivfc": false,
+    "use_gpga": false,
+    "use_gscsc": false,
+    "component_gate_logit_init": -1.2,
+    "component_gate_temp": 0.7,
+    "component_gate_binary_weight": 0.005,
+    "component_gate_density_weight": 0.01,
+    "component_gate_recon_weight": 0.0005,
+    "component_gate_balance_weight": 0.0,
+    "anchor_effective_graph_weight": 0.0,
+    "component_gate_target_ratio": 0.2,
+    "component_gate_density_mode": "per_anchor",
+    "component_gate_warmup_epoch": 10,
+    "component_gate_ramp_epoch": 40,
+    "component_gate_residual": false,
+    "component_gate_residual_logit_init": 1.0986122886681098
+  },
+  "batch_size": 64,
+  "optimizer": {
+    "base_lr": 0.01,
+    "gate_lr": 0.01,
+    "base_weight_decay": 0.0001,
+    "gate_weight_decay": 0.0001
+  },
+  "epochs": 100,
+  "seed": 42,
+  "data_order_seed": 42,
+  "amv_iterations": 100,
+  "inference": {
+    "gate_relation_blend": 1.0,
+    "mass_ratio": 0.95,
+    "neighbors": 1,
+    "propagation_steps": 1,
+    "relation_power": 1.0,
+    "relation_type": "cosine",
+    "residual_weight": 0.25,
+    "self_loop_weight": 0.0,
+    "semantic_weight": 0.0,
+    "view_temperature": 0.025
+  },
+  "inference_backend": "dense",
+  "stability": {
+    "M": 16,
+    "sigma": 0.05,
+    "gamma": 0.25,
+    "perturbation_seed": 20261012
+  },
+  "expected_main_metrics": {
+    "stage": "D",
+    "acc": 0.9761904761904762,
+    "nmi": 0.950002014668214,
+    "purity": 0.9761904761904762,
+    "ari": 0.9462490720491162
+  },
+  "reference_checkpoint_sha256": "ee2e3b1ee6ac92faf4f3837977f6e2d85e24900a008b91f5b18f895f025c3f27"
+}

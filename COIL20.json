@@ -1,0 +1,77 @@
+{
+  "dataset": "COIL20",
+  "data_file": "COIL20.mat",
+  "samples": 1440,
+  "data_sha256": "4e7a675e99fdd9ff013000f6c5c473d67f53f1c9caab54f1d11319a10944ce5a",
+  "model": {
+    "m_list": [
+      1024,
+      3304,
+      6750
+    ],
+    "k": 20,
+    "a": 3,
+    "v": 3,
+    "layer": 3,
+    "lamb": 0.1,
+    "seed": 42,
+    "temperature": 1.0,
+    "reg": 1.0,
+    "info": false,
+    "use_component_gate": true,
+    "use_ivfc": false,
+    "use_gpga": false,
+    "use_gscsc": false,
+    "component_gate_logit_init": -1.2,
+    "component_gate_temp": 0.7,
+    "component_gate_binary_weight": 0.005,
+    "component_gate_density_weight": 0.01,
+    "component_gate_recon_weight": 0.0005,
+    "component_gate_balance_weight": 0.0,
+    "anchor_effective_graph_weight": 0.0,
+    "component_gate_target_ratio": 0.2,
+    "component_gate_density_mode": "per_anchor",
+    "component_gate_warmup_epoch": 10,
+    "component_gate_ramp_epoch": 40,
+    "component_gate_residual": false,
+    "component_gate_residual_logit_init": 1.0986122886681098
+  },
+  "batch_size": 128,
+  "optimizer": {
+    "base_lr": 0.01,
+    "gate_lr": 0.02,
+    "base_weight_decay": 0.0001,
+    "gate_weight_decay": 0.0001
+  },
+  "epochs": 100,
+  "seed": 42,
+  "data_order_seed": 42,
+  "amv_iterations": 100,
+  "inference": {
+    "gate_relation_blend": 1.0,
+    "mass_ratio": 0.9,
+    "neighbors": 3,
+    "propagation_steps": 1,
+    "relation_power": 1.0,
+    "relation_type": "cosine",
+    "residual_weight": 1.0,
+    "self_loop_weight": 0.0,
+    "semantic_weight": 1.0,
+    "view_temperature": 0.055
+  },
+  "inference_backend": "dense",
+  "stability": {
+    "M": 16,
+    "sigma": 0.05,
+    "gamma": 0.25,
+    "perturbation_seed": 20261012
+  },
+  "expected_main_metrics": {
+    "stage": "D",
+    "acc": 0.8215277777777777,
+    "nmi": 0.8840285735655445,
+    "purity": 0.8215277777777777,
+    "ari": 0.7917786287444963
+  },
+  "reference_checkpoint_sha256": "3203ceea0de8f3ffc4b3ed8347b7393f62f1d92b9f21e1b05793ceb6400ff573"
+}

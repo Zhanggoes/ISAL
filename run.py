@@ -21,6 +21,24 @@ def save_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
+def checkpoint_config_compatible(saved, current):
+    """Ignore only retired inference options and result-description metadata.
+
+    Training, data, model, and all active inference settings must still match.
+    This allows an existing model to use the revised final-assignment rule.
+    """
+    def active_config(config):
+        result = dict(config)
+        result.pop('expected_main_metrics', None)
+        result.pop('inference_revision', None)
+        inference = dict(result.get('inference', {}))
+        inference.pop('confidence_preserving', None)
+        inference.pop('confidence_margin', None)
+        result['inference'] = inference
+        return result
+    return active_config(saved) == active_config(current)
+
+
 def check_package():
     required = ['method/bone.py', 'method/amv.py', 'utils/data.py', 'method/inference.py',
                 'method/response_quality.py', 'method/graph_fusion.py', 'method/relations.py',
@@ -36,6 +54,8 @@ def check_package():
         if not cfg['model']['use_component_gate'] or any(cfg['model'].get(key, False)
                 for key in ('use_ivfc', 'use_gpga', 'use_gscsc', 'use_clean_gsc', 'component_gate_residual')):
             raise ValueError(f'{name}: configuration is not the complete main method.')
+        if any(key in cfg['inference'] for key in ('confidence_preserving', 'confidence_margin')):
+            raise ValueError(f'{name}: remove retired assignment-retention settings.')
         if cfg['inference_backend'] != 'dense' or cfg['inference']['relation_type'] != 'cosine':
             raise ValueError(f'{name}: expected the current amplitude relation.')
         if cfg['stability'] != dict(M=16, sigma=.05, gamma=.25, perturbation_seed=20261012):
@@ -109,8 +129,11 @@ def run_dataset(name, args):
         checkpoint_payload = torch.load(Path(args.checkpoint).expanduser().resolve(), map_location='cpu', weights_only=True)
         if checkpoint_payload['config']['dataset'] != name:
             raise ValueError('Checkpoint dataset and --dataset differ.')
-        if checkpoint_payload['config'] != config:
-            raise ValueError('Checkpoint and current fixed main-experiment configuration differ.')
+        if not checkpoint_config_compatible(checkpoint_payload['config'], config):
+            raise ValueError('Checkpoint training, data, or active inference settings differ.')
+        expected_model = dict(config['model'], seed=checkpoint_payload['seed'])
+        if checkpoint_payload['model_config'] != expected_model:
+            raise ValueError('Checkpoint model configuration differs from the fixed settings.')
     seed = checkpoint_payload['seed'] if checkpoint_payload else args.seed
     epochs = checkpoint_payload['epochs'] if checkpoint_payload else args.epochs
     output = Path(args.output_dir).expanduser().resolve() / name / f'seed{seed}'
@@ -191,6 +214,9 @@ def verify_results(results_dir):
         if result['dataset'] != name or result['seed'] != 42 or result['epochs'] != 100:
             mismatches.append(f'{name}: requires seed 42 and 100 training epochs.')
             continue
+        expected_config = read_json(ROOT / f'configs/{name}.json')
+        if result.get('config') != expected_config:
+            mismatches.append(f'{name}: result uses a different configuration; rerun with this revision.')
         if not result.get('matches_paper_data', False):
             mismatches.append(f'{name}: input data hash differs from the paper.')
         for key in ('acc', 'nmi', 'purity'):

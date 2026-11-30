@@ -1,43 +1,18 @@
-# Information-Selective Anchor Learning for Multi-View Clustering
+# Data
 
-PyTorch implementation of the proposed method for the main clustering experiments. The method learns feature participation for individual anchors, then uses response quality, relation fusion and neighborhood propagation to refine clustering assignments.
+Download [ISAL_datasets.zip](https://github.com/Zhanggoes/ISAL/releases/download/data-v1/ISAL_datasets.zip) from the [data release](https://github.com/Zhanggoes/ISAL/releases/tag/data-v1) and extract it into the repository root. The archive supplies the eight MATLAB feature files listed below in `data/`. The source-code download alone does not include the datasets. The runner loads them from this directory by default; alternatively pass their existing directory with `--data-dir`.
 
-## Requirements
+| Dataset | File | Samples | Classes | View dimensions |
+|---|---|---:|---:|---|
+| CUB | `cub_googlenet_doc2vec_c10.mat` | 600 | 10 | 1024, 300 |
+| NUS-WIDE | `NUS-WIDE.mat` | 1600 | 8 | 64, 144, 73, 128, 225, 500 |
+| MSRC | `MSRC.mat` | 210 | 7 | 24, 512, 256, 254 |
+| MNIST-USPS | `MNIST-USPS.mat` | 5000 | 10 | 784, 784 |
+| Caltech-5V | `Caltech-5V.mat` | 1400 | 7 | 40, 254, 1984, 512, 928 |
+| BDGP | `BDGP.mat` | 2500 | 5 | 1750, 79 |
+| CCV | `CCV.mat` | 6773 | 20 | 5000, 5000, 4000 |
+| COIL20 | `COIL20.mat` | 1440 | 20 | 1024, 3304, 6750 |
 
-Python 3.11. Install the tested dependencies:
+Each file contains `Y` (labels) and `X1`, `X2`, ... (view features, samples-by-features or features-by-samples). The loader standardizes each view. Use the feature versions listed above; other versions may give different results.
 
-```bash
-python -m pip install -r requirements.txt
-```
-
-## Data
-
-This local bundle includes all eight MATLAB feature files in `data/`; no additional copying is required. Their format and dimensions are listed in [data/README.md](data/README.md).
-
-## Run
-
-Run these commands in the extracted folder containing `run.py`:
-
-```bash
-# Train and evaluate all eight datasets
-python run.py --dataset all
-
-# Compare the completed results with the paper
-python run.py --verify-results
-```
-
-To run only one dataset instead, use a separate output folder:
-
-```bash
-python run.py --dataset MSRC --output-dir runs_msrc
-```
-
-By default, training runs for 100 epochs on CPU, with evaluation at the final epoch. `runs/main_results.csv` contains ACC, NMI and Purity in percent; each dataset folder contains its model and predictions. Existing runs are preserved: use a new `--output-dir` when repeating an experiment. Pass the same output directory to `--verify-results` when checking a custom run.
-
-Model and inference code are in `method/`, supporting utilities in `utils/`, and dataset configurations in `configs/`. This release runs the proposed method only; comparison methods and ablations are outside its scope.
-
-Use the supplied dependency versions to reproduce the reference results. Large datasets require sufficient memory and at least 1 GB of temporary disk space. More options: `python run.py --help`.
-
-## Acknowledgements
-
-The backbone builds on [BONE (AAAI 2026)](https://github.com/NuclearLemon/BONE). Attribution and licensing notes are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The data-containing bundle is for local reproduction. Confirm the original dataset providers' redistribution terms before sharing data publicly.
