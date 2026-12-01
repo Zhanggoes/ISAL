@@ -1,4 +1,6 @@
-"""Unfolded BONE backbone with anchor-specific feature participation.
+"""Information-selective anchor learning for multi-view clustering.
+
+Unfolded encoding follows Xu et al., AAAI 2026.
 
 The public runner enables the feature gate and its selection/reconstruction
 losses. Historical auxiliary options remain disabled for compatibility with
@@ -38,7 +40,7 @@ def _mean_stack(tensors: List[torch.Tensor]) -> torch.Tensor:
     return torch.stack(tensors, dim=0).mean(dim=0)
 
 
-class BONE(nn.Module):
+class ISAL(nn.Module):
     """Train the gated unfolded representation and shared clustering head."""
 
     def __init__(
@@ -1318,7 +1320,7 @@ class BONE(nn.Module):
         )
 
         zero = torch.zeros((), device=self.device)
-        bone_loss = zero
+        base_loss = zero
         component_gate_binary_loss = zero
         component_gate_density_loss = zero
         component_gate_tv_loss = zero
@@ -1330,7 +1332,7 @@ class BONE(nn.Module):
         reconstruction_term = zero
 
         if not test:
-            bone_loss = con_inter_view(
+            base_loss = con_inter_view(
                 Q_list,
                 metric=self.con_metric,
                 device=self.device,
@@ -1387,7 +1389,7 @@ class BONE(nn.Module):
                     * uniform_recon_loss
                 )
 
-            main_loss = bone_loss + gate_regularization
+            main_loss = base_loss + gate_regularization
             total_loss = (
                 main_loss
                 + ivfc_stats["term"]
@@ -1412,7 +1414,7 @@ class BONE(nn.Module):
             "component_gate": component_gate_list,
             "component_gate_effective": component_gate_effective_list,
             "component_gate_residual_rho": component_gate_residual_rho_list,
-            "bone_loss": bone_loss,
+            "base_loss": base_loss,
             "component_gate_binary_loss": component_gate_binary_loss,
             "component_gate_density_loss": component_gate_density_loss,
             "component_gate_recon_loss": uniform_recon_loss,

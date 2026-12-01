@@ -1,4 +1,4 @@
-"""BONE contrastive and entropy losses."""
+"""Cross-view contrastive and entropy losses following Xu et al., AAAI 2026."""
 import torch
 import torch.nn.functional as F
 

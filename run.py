@@ -42,7 +42,7 @@ def train_model(dataset, config, seed, epochs, device, log_path):
     import torch
     from torch.utils.data import DataLoader
     from method.amv import amv
-    from method.bone import BONE
+    from method.isal import ISAL
     from utils.seed_util import set_seed
     from utils.training import MultiViewDataset, make_optimizer, set_epoch_lr
 
@@ -55,7 +55,7 @@ def train_model(dataset, config, seed, epochs, device, log_path):
                         batch_size=min(config['batch_size'], dataset.n), shuffle=True,
                         drop_last=False, num_workers=0, generator=torch.Generator().manual_seed(seed))
     model_config = dict(config['model'], seed=seed)
-    model = BONE(**model_config, anchor_init=anchors, device=device).to(device)
+    model = ISAL(**model_config, anchor_init=anchors, device=device).to(device)
     optimizer = make_optimizer(model, **config['optimizer'])
     rates = [group['lr'] for group in optimizer.param_groups]
     with Path(log_path).open('w', encoding='utf-8', newline='') as stream:
@@ -91,7 +91,7 @@ def run_dataset(name, args):
     import torch
     from sklearn import config_context
     from threadpoolctl import threadpool_limits
-    from method.bone import BONE
+    from method.isal import ISAL
     from method.inference import infer_model
     from utils.data import load_dataset, file_sha256
     from utils.metrics import measures
@@ -125,7 +125,7 @@ def run_dataset(name, args):
                 raise ValueError('Checkpoint was trained with a different dataset file.')
             model_config = checkpoint_payload['model_config']
             anchors = [torch.zeros(d, model_config['a'] * model_config['k']) for d in model_config['m_list']]
-            model = BONE(**model_config, anchor_init=anchors, device='cpu')
+            model = ISAL(**model_config, anchor_init=anchors, device='cpu')
             model.load_state_dict(checkpoint_payload['state_dict'], strict=True)
         else:
             device = torch.device(args.device)
