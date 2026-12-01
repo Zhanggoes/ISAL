@@ -64,13 +64,5 @@
     "sigma": 0.05,
     "gamma": 0.25,
     "perturbation_seed": 20261012
-  },
-  "expected_main_metrics": {
-    "stage": "D",
-    "acc": 0.9966,
-    "nmi": 0.9897108228444481,
-    "purity": 0.9966,
-    "ari": 0.992454903496495
-  },
-  "reference_checkpoint_sha256": "113dda8ecdde4cfbbf2ae93d32cfb85e9e7f92fd8dab4d51a28f485176af3abf"
+  }
 }

@@ -1,4 +1,4 @@
-# Versions used for the paper-result reproduction check (Python 3.11, CPU).
+# Tested environment: Python 3.11.
 torch==2.11.0
 numpy==1.24.4
 scipy==1.11.1

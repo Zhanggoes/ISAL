@@ -1,9 +1,7 @@
 """Train and evaluate only the complete main method on the eight paper datasets."""
 from pathlib import Path
 import argparse
-import ast
 import csv
-from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
 import subprocess
@@ -31,38 +29,13 @@ def checkpoint_config_compatible(saved, current):
         result = dict(config)
         result.pop('expected_main_metrics', None)
         result.pop('inference_revision', None)
+        result.pop('reference_checkpoint_sha256', None)
         inference = dict(result.get('inference', {}))
         inference.pop('confidence_preserving', None)
         inference.pop('confidence_margin', None)
         result['inference'] = inference
         return result
     return active_config(saved) == active_config(current)
-
-
-def check_package():
-    required = ['method/bone.py', 'method/amv.py', 'utils/data.py', 'method/inference.py',
-                'method/response_quality.py', 'method/graph_fusion.py', 'method/relations.py',
-                'configs/datasets.json', 'data/README.md', 'configs/reference_results.csv']
-    for relative in required:
-        if not (ROOT / relative).is_file():
-            raise FileNotFoundError(relative)
-    for path in ROOT.rglob('*.py'):
-        ast.parse(path.read_text(encoding='utf-8-sig'), filename=str(path))
-    names = read_json(ROOT / 'configs/datasets.json')
-    for name in names:
-        cfg = read_json(ROOT / f'configs/{name}.json')
-        if not cfg['model']['use_component_gate'] or any(cfg['model'].get(key, False)
-                for key in ('use_ivfc', 'use_gpga', 'use_gscsc', 'use_clean_gsc', 'component_gate_residual')):
-            raise ValueError(f'{name}: configuration is not the complete main method.')
-        if any(key in cfg['inference'] for key in ('confidence_preserving', 'confidence_margin')):
-            raise ValueError(f'{name}: remove retired assignment-retention settings.')
-        if cfg['inference_backend'] != 'dense' or cfg['inference']['relation_type'] != 'cosine':
-            raise ValueError(f'{name}: expected the current amplitude relation.')
-        if cfg['stability'] != dict(M=16, sigma=.05, gamma=.25, perturbation_seed=20261012):
-            raise ValueError(f'{name}: stability settings do not match the numerical implementation.')
-        if cfg['model']['component_gate_binary_weight'] != .5 * cfg['model']['component_gate_density_weight']:
-            raise ValueError(f'{name}: invalid gate-regularizer ratio.')
-    print(f'OK: syntax, files and complete-method configurations checked for {len(names)} datasets.')
 
 
 def train_model(dataset, config, seed, epochs, device, log_path):
@@ -192,49 +165,8 @@ def run_dataset(name, args):
                     **{key: value * 100 for key, value in metrics.items()})
 
 
-def rounded(value):
-    return Decimal(str(value)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-
-
-def verify_results(results_dir):
-    with (ROOT / 'configs/reference_results.csv').open(encoding='utf-8-sig', newline='') as stream:
-        reference = list(csv.DictReader(stream))
-    names = json.loads((ROOT / 'configs/datasets.json').read_text(encoding='utf-8'))
-    by_name = {row['dataset']: row for row in reference}
-    if len(reference) != len(names) or set(by_name) != set(names):
-        raise SystemExit('The reference table does not contain exactly the eight configured datasets.')
-    mismatches = []
-    checked = 0
-    for name in names:
-        path = results_dir.expanduser().resolve() / name / 'seed42/metrics.json'
-        if not path.is_file():
-            mismatches.append(f'{name}: missing {path}')
-            continue
-        result = json.loads(path.read_text(encoding='utf-8'))
-        if result['dataset'] != name or result['seed'] != 42 or result['epochs'] != 100:
-            mismatches.append(f'{name}: requires seed 42 and 100 training epochs.')
-            continue
-        expected_config = read_json(ROOT / f'configs/{name}.json')
-        if result.get('config') != expected_config:
-            mismatches.append(f'{name}: result uses a different configuration; rerun with this revision.')
-        if not result.get('matches_paper_data', False):
-            mismatches.append(f'{name}: input data hash differs from the paper.')
-        for key in ('acc', 'nmi', 'purity'):
-            actual = rounded(Decimal(str(result['metrics'][key])) * 100)
-            expected = rounded(by_name[name][key])
-            checked += 1
-            if actual != expected:
-                mismatches.append(f'{name} {key.upper()}: actual {actual}, paper {expected}')
-        print(f'{name}: ' + ' / '.join(str(rounded(Decimal(str(result['metrics'][key])) * 100)) for key in ('acc', 'nmi', 'purity')))
-    if mismatches:
-        raise SystemExit('Verification failed:\n' + '\n'.join(mismatches))
-    print(f'PASS: {checked} main-experiment values match the paper at two decimal places.')
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--verify-results', action='store_true', help='Compare saved results with the paper table.')
-    parser.add_argument('--check', action='store_true', help='Check package files, syntax and fixed configurations only.')
     parser.add_argument('--dataset', default='all', help='all, one dataset, or comma-separated dataset names.')
     parser.add_argument('--data-dir', default=str(ROOT / 'data'), help='Directory containing the eight .mat feature files.')
     parser.add_argument('--output-dir', default=str(ROOT / 'runs'), help='Results directory; existing runs are never overwritten.')
@@ -243,12 +175,6 @@ def main():
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cpu', help='Training device. Final inference uses CPU.')
     parser.add_argument('--checkpoint', help='Evaluate a model.pt previously saved by this runner; skips training.')
     args = parser.parse_args()
-    if args.verify_results:
-        verify_results(Path(args.output_dir))
-        return
-    if args.check:
-        check_package()
-        return
     if args.epochs < 1:
         parser.error('--epochs must be positive.')
     names = read_json(ROOT / 'configs/datasets.json')

@@ -1,7 +1,6 @@
 __pycache__/
 *.py[cod]
 .venv/
-data/*.mat
 runs/
 *.pt
 *.pth

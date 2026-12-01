@@ -17,7 +17,7 @@ def file_sha256(path):
 def load_dataset(config, data_dir):
     path = Path(data_dir).expanduser().resolve() / config['data_file']
     if not path.is_file():
-        raise FileNotFoundError(f'Missing {path}. See data/README.md or set --data-dir.')
+        raise FileNotFoundError(f'Missing {path}. See README.md or set --data-dir.')
     actual_hash = file_sha256(path)
     mat = loadmat(path)
     labels = mat.pop('Y').astype(np.int32).reshape(-1)
