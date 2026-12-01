@@ -26,4 +26,4 @@ For one dataset:
 python run.py --dataset MSRC
 ```
 
-Default settings: CPU, seed 42, 100 epochs. Results are saved to `runs/`. Use a new `--output-dir` when repeating an experiment. For CUDA training, add `--device cuda`; final inference uses CPU. Data is not downloaded automatically.
+Default settings: CPU, , 100 epochs. Results are saved to `runs/`. Use a new `--output-dir` when repeating an experiment. For CUDA training, add `--device cuda`; final inference uses CPU. Data is not downloaded automatically.
