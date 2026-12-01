@@ -1,3 +1,0 @@
-data/CCV.mat filter=lfs diff=lfs merge=lfs -text
-data/Caltech-5V.mat filter=lfs diff=lfs merge=lfs -text
-data/COIL20.mat filter=lfs diff=lfs merge=lfs -text
